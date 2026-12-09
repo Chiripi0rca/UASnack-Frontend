@@ -1,0 +1,177 @@
+/* Cola de pedidos (#113). Colores por estado del Anexo B.3, iguales a Android:
+   LISTO es el único con fondo primario lleno porque es el único que exige acción inmediata. */
+.cola__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cola__encabezado h1 {
+  margin: 0;
+}
+
+.cola__sin-conexion {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+.cola__aviso {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: var(--radio-tarjeta);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-weight: 600;
+}
+
+.cola__columnas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.cola__columna {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 200px;
+  padding: 12px;
+  border-radius: var(--radio-tarjeta);
+  background: var(--color-surface-container);
+}
+
+.cola__columna h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cola__vacia {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+}
+
+.tarjeta-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radio-tarjeta);
+}
+
+/* Mismos colores que la tarjeta de Seguimiento de Android (ui/pedido/SeguimientoPantalla.kt) */
+.tarjeta-pedido--pagado {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}
+.tarjeta-pedido--aceptado {
+  background: var(--color-secondary-container);
+  color: #1b1840;
+}
+.tarjeta-pedido--en_preparacion {
+  background: var(--color-tertiary-container);
+  color: #3a2210;
+}
+.tarjeta-pedido--listo {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* HU-15: el alumno ya está en el mostrador */
+.tarjeta-pedido--llego {
+  border: 3px solid #e8a317;
+}
+
+.tarjeta-pedido--nuevo {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarjeta-pedido--nuevo {
+    animation: tarjeta-nueva 1s ease-in-out 3;
+  }
+}
+
+@keyframes tarjeta-nueva {
+  50% {
+    box-shadow: 0 0 0 6px var(--color-primary-container);
+  }
+}
+
+.tarjeta-pedido__encabezado,
+.tarjeta-pedido__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tarjeta-pedido__folio {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tarjeta-pedido__alumno {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.tarjeta-pedido__llego {
+  padding: 0 8px;
+  border-radius: var(--radio-pildora);
+  background: #e8a317;
+  color: #261a00;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tarjeta-pedido__lineas {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.tarjeta-pedido__acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.tarjeta-pedido__avanzar,
+.tarjeta-pedido__rechazar {
+  min-height: var(--area-tactil-min);
+  padding: 0 16px;
+  border-radius: var(--radio-pildora);
+  font: 600 14px var(--fuente-ui);
+  cursor: pointer;
+}
+
+.tarjeta-pedido__avanzar {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.tarjeta-pedido__avanzar:disabled {
+  background: var(--color-surface-container);
+  color: var(--color-on-texto-deshabilitado);
+  cursor: not-allowed;
+}
+
+.tarjeta-pedido__error {
+  max-width: 200px;
+  font-size: 12px;
+  color: var(--color-error);
+}

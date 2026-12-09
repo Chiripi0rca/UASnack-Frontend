@@ -3,6 +3,7 @@ import RutaPorRol from '@shared/auth/RutaPorRol.jsx'
 import LayoutAdmin from './admin/LayoutAdmin.jsx'
 import Tiendas from './admin/Tiendas.jsx'
 import CatalogoStock from './tienda/CatalogoStock.jsx'
+import ColaPedidos from './tienda/ColaPedidos.jsx'
 import ConfiguraPagos from './tienda/ConfiguraPagos.jsx'
 import FranjasCapacidad from './tienda/FranjasCapacidad.jsx'
 import LayoutTienda from './tienda/LayoutTienda.jsx'
@@ -29,7 +30,9 @@ export default function App() {
       {/* Panel de la tienda: /panel/... */}
       <Route element={<RutaPorRol rol="encargado_tienda" />}>
         <Route element={<LayoutTienda />}>
-          <Route index element={<Navigate to="catalogo" replace />} />
+          <Route index element={<Navigate to="pedidos" replace />} />
+          {/* #113 (César): Cola de pedidos en vivo */}
+          <Route path="pedidos" element={<ColaPedidos />} />
           <Route path="catalogo" element={<CatalogoStock />} />
           {/* #107 (José Ángel) llena FranjasCapacidad.jsx */}
           <Route path="capacidad" element={<FranjasCapacidad />} />
