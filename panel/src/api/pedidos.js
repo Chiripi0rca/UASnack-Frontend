@@ -13,3 +13,12 @@ export const obtenerCola = () => peticion('/tienda/pedidos')
 // 409 ESTADO_NO_PERMITIDO si otro lo movió antes (otra pestaña, o el alumno canceló).
 export const avanzarPedido = (codigo, accion) =>
   peticion(`/tienda/pedidos/${encodeURIComponent(codigo)}/${accion}`, { method: 'POST' })
+
+// #115 (HU-22): rechazar con motivo de lista cerrada. Devuelve el dinero al alumno.
+// motivo: sin_insumos, cierre_anticipado o no_alcanza_hora (tienda/cola/ModalRechazo.jsx).
+// 422 si el motivo no es de la lista; 409 si el pedido ya está en preparación.
+export const rechazarPedido = (codigo, motivo) =>
+  peticion(`/tienda/pedidos/${encodeURIComponent(codigo)}/rechazar`, {
+    method: 'POST',
+    body: { motivo },
+  })
