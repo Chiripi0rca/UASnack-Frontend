@@ -175,3 +175,46 @@
   font-size: 12px;
   color: var(--color-error);
 }
+
+/* #115: Rechazar y su modal */
+.tarjeta-pedido__rechazar {
+  border: 1px solid var(--color-error);
+  background: transparent;
+  color: var(--color-error);
+}
+
+.modal-rechazo {
+  max-width: 440px;
+  padding: 24px;
+  border: none;
+  border-radius: var(--radio-hoja);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.modal-rechazo::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.modal-rechazo h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.modal-rechazo__motivos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.modal-rechazo__error {
+  color: var(--color-error);
+}
+
+.modal-rechazo__botones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}

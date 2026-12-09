@@ -13,3 +13,6 @@ export function horaDelPedido(pedido) {
   if (!pedido.franja_inicio) return 'Voy saliendo'
   return `${pedido.franja_inicio}–${pedido.franja_fin}`
 }
+
+// #115: la tienda puede rechazar mientras no empiece a prepararlo (HU-22, CA-03)
+export const ESTADOS_RECHAZABLES = ['PAGADO', 'ACEPTADO']

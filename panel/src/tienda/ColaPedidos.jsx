@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import EstadoCarga from '@shared/componentes/EstadoCarga.jsx'
 import EstadoError from '@shared/componentes/EstadoError.jsx'
 import { avanzarPedido, obtenerCola } from '../api/pedidos.js'
-import { COLUMNAS } from './cola/estadosPedido.js'
+import { COLUMNAS, ESTADOS_RECHAZABLES } from './cola/estadosPedido.js'
+import ModalRechazo from './cola/ModalRechazo.jsx'
 import TarjetaPedido from './cola/TarjetaPedido.jsx'
 import { useColaEnVivo } from './cola/useColaEnVivo.js'
 import './ColaPedidos.css'
@@ -11,6 +13,7 @@ import './ColaPedidos.css'
 // - Cuatro columnas por estado; cada tarjeta avanza con un botón.
 // - Se actualiza sola (CA-01): cada aviso del canal vuelve a pedir la cola, sin recargar la página.
 // - Un pedido nuevo se anuncia arriba y su tarjeta se resalta unos segundos.
+// - #115 (HU-22): los nuevos y los aceptados traen "Rechazar", con motivo de lista cerrada.
 // Clave de caché: ['tienda', 'pedidos'].
 const CLAVE = ['tienda', 'pedidos']
 
@@ -19,6 +22,8 @@ export default function ColaPedidos() {
   const pedidos = consulta.data?.datos ?? []
   const { nuevo, conectado } = useColaEnVivo(consulta.data?.meta?.id_tienda, CLAVE)
   const resaltado = nuevo
+  // #115: el pedido que se está rechazando (abre el modal), o null
+  const [rechazando, setRechazando] = useState(null)
 
   return (
     <section className="cola">
@@ -35,6 +40,10 @@ export default function ColaPedidos() {
         <p className="cola__aviso" role="status">
           Pedido nuevo: <span className="mono">{resaltado}</span>
         </p>
+      )}
+
+      {rechazando && (
+        <ModalRechazo pedido={rechazando} claveCola={CLAVE} alCerrar={() => setRechazando(null)} />
       )}
 
       {consulta.isPending && <EstadoCarga mensaje="Cargando pedidos…" />}
@@ -55,7 +64,20 @@ export default function ColaPedidos() {
                     key={pedido.codigo_pedido}
                     pedido={pedido}
                     resaltado={pedido.codigo_pedido === resaltado}
-                    acciones={columna.accion && <BotonAvanzar pedido={pedido} columna={columna} />}
+                    acciones={
+                      <>
+                        {columna.accion && <BotonAvanzar pedido={pedido} columna={columna} />}
+                        {ESTADOS_RECHAZABLES.includes(pedido.estado) && (
+                          <button
+                            type="button"
+                            className="tarjeta-pedido__rechazar"
+                            onClick={() => setRechazando(pedido)}
+                          >
+                            Rechazar
+                          </button>
+                        )}
+                      </>
+                    }
                   />
                 ))}
               </div>
