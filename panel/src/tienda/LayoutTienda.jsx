@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useSesion } from '@shared/auth/SesionContext.jsx'
+import { desconectarEcho } from '@shared/tiempo-real/echo.js'
 import './LayoutTienda.css'
 
 // Layout del panel de la tienda (#201): barra lateral con los 6 destinos, interruptor
@@ -7,7 +8,7 @@ import './LayoutTienda.css'
 // Las rutas son relativas al basename "/panel" de main.jsx: "/catalogo" = /panel/catalogo.
 // Los destinos sin vista todavía salen deshabilitados; cuando exista su ruta se les pone "ruta".
 const DESTINOS = [
-  { texto: 'Cola de pedidos' },
+  { texto: 'Cola de pedidos', ruta: '/pedidos' },
   { texto: 'Producción' },
   { texto: 'Catálogo y stock', ruta: '/catalogo' },
   { texto: 'Franjas y capacidad', ruta: '/capacidad' },
@@ -21,6 +22,8 @@ export default function LayoutTienda() {
 
   // Cerrar sesión: revoca el token y vuelve al login del panel (/panel/login).
   async function salir() {
+    // #113: se corta el WebSocket para no seguir escuchando la cola con un token revocado
+    desconectarEcho()
     await cerrarSesion()
     navegar('/login', { replace: true })
   }

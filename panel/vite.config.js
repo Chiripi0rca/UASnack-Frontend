@@ -11,7 +11,8 @@ export default defineConfig({
   resolve: {
     // shared/ no tiene node_modules propio: así sus imports usan la misma copia que la app.
     // react-router-dom tiene que ser la misma copia o RutaProtegida no encuentra el router.
-    dedupe: ['react', 'react-dom', 'react-router-dom'],
+    // #113: laravel-echo y pusher-js los usa shared/tiempo-real/echo.js.
+    dedupe: ['react', 'react-dom', 'react-router-dom', 'laravel-echo', 'pusher-js'],
     alias: {
       '@shared': fileURLToPath(new URL('../shared', import.meta.url)),
     },
