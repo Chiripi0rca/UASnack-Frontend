@@ -4,7 +4,7 @@ export const COLUMNAS = [
   { estado: 'PAGADO', titulo: 'Nuevos', boton: 'Aceptar', accion: 'aceptar' },
   { estado: 'ACEPTADO', titulo: 'Aceptados', boton: 'Empezar a preparar', accion: 'preparar' },
   { estado: 'EN_PREPARACION', titulo: 'En preparación', boton: 'Marcar listo', accion: 'listo' },
-  // La entrega con PIN o QR llega en el Sprint 06 (HU-23): aquí todavía no hay botón.
+  // #122 (HU-23): la entrega se hace en el rail de la derecha, con QR o folio + PIN.
   { estado: 'LISTO', titulo: 'Listos para entregar' },
 ]
 

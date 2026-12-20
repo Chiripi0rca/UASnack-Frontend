@@ -1,5 +1,19 @@
 /* Cola de pedidos (#113). Colores por estado del Anexo B.3, iguales a Android:
    LISTO es el único con fondo primario lleno porque es el único que exige acción inmediata. */
+/* #122: la cola a la izquierda y el rail de entrega fijo a la derecha */
+.cola-con-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Si no caben las 4 columnas, se desplazan dentro de la cola y no se meten debajo del rail */
+.cola {
+  min-width: 0;
+  overflow-x: auto;
+}
+
 .cola__encabezado {
   display: flex;
   align-items: center;
