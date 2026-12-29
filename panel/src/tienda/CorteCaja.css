@@ -1,0 +1,104 @@
+/* Corte de caja (#125) */
+.corte__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.corte__encabezado h1 {
+  margin: 0;
+}
+
+.corte__fecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.corte__fecha input {
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.corte__estado {
+  margin: 12px 0 16px;
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+}
+
+.corte__indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.corte__indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radio-tarjeta);
+  background: var(--color-surface-container);
+}
+
+.corte__indicador--alerta {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.corte__indicador-titulo {
+  font-size: 14px;
+}
+
+.corte__indicador-valor {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.corte__neto {
+  margin: 16px 0 24px;
+  font-weight: 600;
+}
+
+.corte__neto small {
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+}
+
+.corte h2 {
+  font-size: 18px;
+}
+
+.corte__tabla {
+  width: 100%;
+  max-width: 720px;
+  border-collapse: collapse;
+}
+
+.corte__tabla th,
+.corte__tabla td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-outline-variant);
+  text-align: left;
+}
+
+.corte__tabla th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.corte__monto {
+  text-align: right !important;
+}
+
+.corte__devuelto {
+  color: var(--color-error);
+}
