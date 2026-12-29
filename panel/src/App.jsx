@@ -5,6 +5,7 @@ import Tiendas from './admin/Tiendas.jsx'
 import CatalogoStock from './tienda/CatalogoStock.jsx'
 import ColaPedidos from './tienda/ColaPedidos.jsx'
 import ConfiguraPagos from './tienda/ConfiguraPagos.jsx'
+import CorteCaja from './tienda/CorteCaja.jsx'
 import FranjasCapacidad from './tienda/FranjasCapacidad.jsx'
 import LayoutTienda from './tienda/LayoutTienda.jsx'
 import Login from './Login.jsx'
@@ -37,6 +38,8 @@ export default function App() {
           {/* #107 (José Ángel) llena FranjasCapacidad.jsx */}
           <Route path="capacidad" element={<FranjasCapacidad />} />
           <Route path="pagos" element={<ConfiguraPagos />} />
+          {/* #125 (José Ángel): Corte de caja (HU-27) */}
+          <Route path="corte" element={<CorteCaja />} />
         </Route>
       </Route>
 

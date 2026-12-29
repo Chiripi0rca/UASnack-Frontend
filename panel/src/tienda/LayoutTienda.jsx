@@ -12,7 +12,7 @@ const DESTINOS = [
   { texto: 'Producción' },
   { texto: 'Catálogo y stock', ruta: '/catalogo' },
   { texto: 'Franjas y capacidad', ruta: '/capacidad' },
-  { texto: 'Corte de caja' },
+  { texto: 'Corte de caja', ruta: '/corte' },
   { texto: 'Configura tus pagos', ruta: '/pagos' },
 ]
 
