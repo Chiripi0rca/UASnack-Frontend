@@ -1,0 +1,56 @@
+/* Reglas de la facultad (#128) */
+.reglas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.reglas h1 {
+  margin: 0;
+}
+
+.reglas__intro,
+.reglas__nota,
+.reglas__ayuda {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+}
+
+.reglas__grupo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radio-tarjeta);
+}
+
+.reglas__grupo legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
+
+.reglas__grupo .reglas__nota {
+  grid-column: 1 / -1;
+}
+
+.reglas__pie {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.reglas__exito {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.reglas__error {
+  margin: 0;
+  color: var(--color-error);
+}

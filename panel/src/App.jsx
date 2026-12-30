@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import RutaPorRol from '@shared/auth/RutaPorRol.jsx'
 import LayoutAdmin from './admin/LayoutAdmin.jsx'
+import Reglas from './admin/Reglas.jsx'
 import Tiendas from './admin/Tiendas.jsx'
 import CatalogoStock from './tienda/CatalogoStock.jsx'
 import ColaPedidos from './tienda/ColaPedidos.jsx'
@@ -24,7 +25,8 @@ export default function App() {
         <Route element={<LayoutAdmin />}>
           <Route index element={<Navigate to="tiendas" replace />} />
           <Route path="tiendas" element={<Tiendas />} />
-          {/* HU-32 (Sprint 06): <Route path="reglas" element={<Reglas />} /> */}
+          {/* #128 (José Ángel): Reglas de la facultad (HU-32) */}
+          <Route path="reglas" element={<Reglas />} />
         </Route>
       </Route>
 

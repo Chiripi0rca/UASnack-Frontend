@@ -9,7 +9,7 @@ import './LayoutAdmin.css'
 // Los que aún no tienen vista salen deshabilitados; cuando exista su ruta se les pone "ruta".
 const DESTINOS = [
   { texto: 'Tiendas', ruta: '/admin/tiendas' },
-  { texto: 'Reglas de la facultad' }, // HU-32
+  { texto: 'Reglas de la facultad', ruta: '/admin/reglas' }, // #128 (HU-32)
 ]
 
 export default function LayoutAdmin() {
